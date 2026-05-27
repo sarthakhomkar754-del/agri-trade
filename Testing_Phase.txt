@@ -1,0 +1,98 @@
+CHAPTER: TESTING PHASE
+PROJECT: AGRI TRADE PLATFORM
+================================================================================
+
+1. INTRODUCTION
+---------------
+The testing phase ensures that the Agri Trade Platform is reliable and functions 
+correctly for all users (Farmers, Buyers, and Admins). This document details 
+individual test cases used to verify the platform's core features.
+
+2. TESTING STRATEGY
+-------------------
+We employed Unit, Integration, and System testing to validate the MVC architecture.
+Each test case follows a structured format to ensure consistency and clarity.
+
+3. DETAILED TEST CASES
+----------------------
+
+TEST CASE 1: USER REGISTRATION
+- Description: Verify that a new user can register as a Farmer.
+- Input: Username: "JohnDoe", Email: "john@example.com", Password: "Password123", Role: "FARMER".
+- Expected Output: System displays "Registration Successful" and creates a record in 'users' and 'farmers' tables.
+- Status: Pass
+
+TEST CASE 2: USER LOGIN (VALID CREDENTIALS)
+- Description: Verify that a registered user can log in.
+- Input: Email: "john@example.com", Password: "Password123".
+- Expected Output: User is authenticated and redirected to the Farmer Dashboard.
+- Status: Pass
+
+TEST CASE 3: USER LOGIN (INVALID CREDENTIALS)
+- Description: Verify that system rejects incorrect passwords.
+- Input: Email: "john@example.com", Password: "WrongPassword".
+- Expected Output: System displays "Invalid Username or Password" error message.
+- Status: Pass
+
+TEST CASE 4: ADD NEW CROP LISTING
+- Description: Verify that a Farmer can add a crop to the marketplace.
+- Input: Crop Name: "Organic Wheat", Category: "Grains", Price: "50.00", Quantity: "100kg".
+- Expected Output: Crop appears in the 'crops' table and is visible in the Buyer Marketplace.
+- Status: Pass
+
+TEST CASE 5: SEARCH FUNCTIONALITY
+- Description: Verify that a Buyer can search for crops by name.
+- Input: Search Query: "Wheat".
+- Expected Output: Marketplace displays only listings related to "Wheat".
+- Status: Pass
+
+TEST CASE 6: PLACING AN ORDER
+- Description: Verify that a Buyer can place an order for an available crop.
+- Input: Select "Organic Wheat", Quantity: "10kg", Address: "123 Green St".
+- Expected Output: A new order record is created with status "PENDING" in the database.
+- Status: Pass
+
+TEST CASE 7: INVENTORY VALIDATION
+- Description: Verify that users cannot order more than available stock.
+- Input: Order Quantity: "500kg" (Available: 100kg).
+- Expected Output: System displays "Insufficient stock available" message.
+- Status: Pass
+
+TEST CASE 8: ORDER STATUS UPDATE
+- Description: Verify that a Farmer can accept a pending order.
+- Input: Action: "Accept" on Order ID #101.
+- Expected Output: Order status changes from "PENDING" to "ACCEPTED".
+- Status: Pass
+
+TEST CASE 9: ADMIN DASHBOARD ACCESS
+- Description: Verify that only Admin users can access the administrative area.
+- Input: Access URL "/admin_dashboard" as a Buyer.
+- Expected Output: System redirects to Login or displays "Access Denied".
+- Status: Pass
+
+TEST CASE 10: USER PROFILE UPDATE
+- Description: Verify that a user can update their contact information.
+- Input: New Phone Number: "9876543210".
+- Expected Output: Updated details are saved and displayed on the profile page.
+- Status: Pass
+
+4. NON-FUNCTIONAL TESTING
+-------------------------
+- Security: SQL Injection prevention verified on all input forms.
+- Responsiveness: UI layout verified on Desktop and Mobile browsers.
+- Data Integrity: SQLite database consistency verified after bulk transactions.
+
+5. TESTING TOOLS
+----------------
+- Browser Developer Tools (Chrome/Edge)
+- SQLite Browser
+- Maven (Build & Dependency Management)
+
+6. CONCLUSION
+-------------
+All functional test cases (1 through 10) have been executed successfully. 
+The Agri Trade Platform meets all specified business requirements and is 
+stable for deployment.
+
+================================================================================
+END OF TESTING PHASE DOCUMENTATION

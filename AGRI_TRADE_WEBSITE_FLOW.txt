@@ -1,0 +1,102 @@
+AGRI TRADE - PROJECT WEBSITE FLOW DOCUMENTATION
+==============================================
+
+PROJECT TYPE: Agricultural Trade Platform (Java Web Application)
+ARCHITECTURE: MVC (Model-View-Controller) using Servlets, JSP, and SQLite
+
+This document outlines the detailed user journey and functional flow for each role in the AGRI TRADE application.
+
+--------------------------------------------------------------------------------
+1. GLOBAL ENTRY & AUTHENTICATION FLOW
+--------------------------------------------------------------------------------
+A. Landing Page (index.jsp)
+   - The entry point for all visitors.
+   - Provides options to Login or Register.
+
+B. Registration (RegisterServlet -> register.jsp)
+   - Users choose a role: FARMER or BUYER.
+   - Required fields: Username, Email, Password, Role.
+   - Logic: 
+     1. Creates record in 'users' table.
+     2. Automatically creates corresponding record in 'farmers' or 'buyers' table to store extended profile data.
+
+C. Login (LoginServlet -> login.jsp)
+   - Authenticates credentials against the 'users' table.
+   - Redirection logic based on role:
+     - FARMER -> redirects to /farmer_dashboard
+     - BUYER -> redirects to /buyer_dashboard
+     - ADMIN -> redirects to /admin_dashboard
+
+D. Profile Management (ProfileServlet -> profile.jsp)
+   - Accessible to all roles.
+   - Allows users to update their contact details, location, and role-specific information.
+
+--------------------------------------------------------------------------------
+2. FARMER WORKFLOW (Seller)
+--------------------------------------------------------------------------------
+The Farmer's primary goal is to list their harvest and manage sales.
+
+A. Farmer Dashboard (FarmerDashboardServlet -> farmer_dashboard.jsp)
+   - View quick stats: Total listings, Pending orders, and Rating.
+   - View 'My Crop Listings' table showing status (Available/Sold).
+
+B. List a New Crop (AddCropServlet -> add_crop.jsp)
+   - Farmer enters: Crop Name, Category (Grains, Fruits, etc.), Quantity, Price per kg, Harvest Date.
+   - NEW FEATURE: Option to add an Image URL with a live preview.
+   - Logic: Adds entry to 'crops' table with status 'AVAILABLE'.
+
+C. Manage Listings (EditCropServlet / DeleteCropServlet)
+   - Edit: Update details or image of an existing listing.
+   - Delete: Remove a listing from the marketplace.
+
+D. Manage Incoming Orders (ViewOrdersServlet -> view_orders.jsp)
+   - View all orders placed by buyers for the farmer's crops.
+   - Action: Update status (PENDING -> ACCEPTED -> COMPLETED or REJECTED).
+   - Logic: Uses 'UpdateOrderStatusServlet' to modify the 'orders' table.
+
+--------------------------------------------------------------------------------
+3. BUYER WORKFLOW (Purchaser)
+--------------------------------------------------------------------------------
+The Buyer's primary goal is to find fresh produce and purchase it directly from farmers.
+
+A. Buyer Dashboard (BuyerDashboardServlet -> buyer_dashboard.jsp)
+   - A marketplace view showing all crops marked as 'AVAILABLE'.
+   - Search/Filter functionality: Find crops by Name, Category, Location, or Price Range.
+   - View crop images provided by farmers.
+
+B. Ordering Process (PlaceOrderServlet)
+   - Buyer clicks "Order & Pay" on a crop card.
+   - Inputs: Quantity (checked against availability), Delivery Address, Payment Method (COD/Online).
+   - Logic: Creates a PENDING entry in the 'orders' table.
+
+C. Payment (PaymentGatewayServlet -> payment_gateway.jsp -> ProcessPaymentServlet)
+   - Simulation of a payment interface.
+   - Logic: Records payment status in the 'payments' table.
+
+D. Order History (MyOrdersServlet -> my_orders.jsp)
+   - Tracks the lifecycle of placed orders.
+   - View status updates from farmers (Accepted/Shipping/Completed).
+
+E. Feedback & Reviews (AddReviewServlet)
+   - Once an order is COMPLETED, the buyer can leave a Star Rating and Comment for the farmer.
+   - Logic: Updates the 'reviews' table and affects the farmer's aggregate rating.
+
+--------------------------------------------------------------------------------
+4. ADMIN WORKFLOW (Moderator)
+--------------------------------------------------------------------------------
+The Admin oversees the entire ecosystem.
+
+A. Admin Dashboard (AdminDashboardServlet -> admin_dashboard.jsp)
+   - Global Stats: Total Users, Total Crops, Total Orders, Total Revenue.
+   - User Management: View all users and their statuses.
+   - Platform Oversight: Monitor trade activity and site-wide metrics.
+
+--------------------------------------------------------------------------------
+5. DATABASE DATA FLOW (SQLite)
+--------------------------------------------------------------------------------
+- Connection: Managed by com.agritrade.config.DBConnection.
+- Initialization: Automatically creates tables and runs migrations (category, image_url, etc.) on first run.
+- Persistence: All actions (Crop added, Order placed, Status updated) are immediately synced to 'agritrade.db'.
+
+==============================================
+END OF DOCUMENT

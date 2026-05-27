@@ -1,0 +1,29 @@
+# Maven
+target/
+*.war
+
+# SQLite
+agritrade.db
+*.db
+*.sqlite
+
+# Logs
+*.log
+*log.txt
+server_log.txt
+build_log.txt
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# User Uploads
+src/main/webapp/uploads/

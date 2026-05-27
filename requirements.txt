@@ -1,0 +1,32 @@
+# AGRI TRADE - Project Requirements & Prerequisites
+
+## 1. Core Development Environment
+- Java Development Kit (JDK): Version 11 or higher (Recommended: OpenJDK 21)
+- Apache Maven: Version 3.9.x (Included in 'tools' directory via setup script)
+- IDE Recommendation: VS Code with "Extension Pack for Java" or IntelliJ IDEA
+
+## 2. Backend Technologies (Java EE)
+- Java Servlets: 4.0.1
+- JavaServer Pages (JSP): 2.3.3
+- JSTL (JavaServer Pages Standard Tag Library): 1.2
+- Embedded Tomcat: 7.0 (Provided via tomcat7-maven-plugin)
+
+## 3. Database
+- SQLite: 3.45.1.0 
+- SQLite JDBC Driver (Included in Maven dependencies)
+- Database File: agritrade.db (Auto-initialized on start)
+
+## 4. Frontend Assets
+- HTML5 & CSS3 (Vanilla CSS)
+- Font Awesome 6.4.0 (Loaded via CDN)
+- Google Fonts: Outfit (Loaded via CDN)
+
+## 5. System Requirements
+- OS: Windows 10/11 (for .bat scripts) or Linux/macOS
+- Internet Connection: Required for initial Maven dependency download and CDN assets
+- Local Memory: Minimum 2GB RAM
+
+## 6. How to Run
+1. Run 'setup_and_run.bat' on Windows.
+2. Or manually: 'mvn clean compile tomcat7:run'
+3. Access at: http://localhost:8080/
